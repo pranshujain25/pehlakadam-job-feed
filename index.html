@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fresher Job Feed</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">Pehla Kadam · Entry-Level Roles</p>
+      <h1>Fresher Job Feed</h1>
+      <p class="subtitle">Cleaned &amp; deduplicated roles accepting 0–1 years of experience.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls" aria-label="Filter jobs">
+      <div class="control-group search-group">
+        <label for="search-input">Search role or company</label>
+        <div class="input-wrap">
+          <input
+            id="search-input"
+            type="search"
+            placeholder="e.g. Analyst, Developer, Quanta..."
+            autocomplete="off"
+          />
+        </div>
+      </div>
+
+      <div class="control-group city-group">
+        <label for="city-filter">City</label>
+        <select id="city-filter">
+          <option value="">All Cities</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="status-bar">
+      <p id="result-count" aria-live="polite">Loading jobs...</p>
+      <button id="clear-filters" class="clear-btn" type="button" hidden>
+        Clear filters
+      </button>
+    </div>
+
+    <section id="job-list" class="job-list" aria-label="Job listings"></section>
+
+    <section id="empty-state" class="message-box" hidden>
+      <h2>No matching fresher jobs</h2>
+      <p>Try a different keyword or switch back to All Cities.</p>
+      <button id="empty-reset" class="reset-btn" type="button">Show all jobs</button>
+    </section>
+
+    <section id="error-state" class="message-box error-box" hidden>
+      <h2>Could not load jobs</h2>
+      <p id="error-message">Please make sure you are viewing this page via a web server.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>Sample fictional job data from <code>data/jobs.json</code>.</p>
+  </footer>
+</body>
+</html>

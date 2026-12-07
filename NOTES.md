@@ -1,0 +1,6 @@
+# Notes
+
+- **What broke:** `normalize_city` did not lowercase input before `CITY_ALIASES` lookup; `min_years` used `nums[-1]` (highest number) instead of the lowest, dropping `0-2 yrs`/`1-3 years` fresher roles; `dedupe` matched `(company, title, city)` case-sensitively.
+- **What I changed (Python):** Lowercased and trimmed whitespace in `normalize_city`, used `min(...)` in `min_years`, normalized `(company, title, normalize_city(city))` case-insensitively in `dedupe`, and added `encoding="utf-8"` in `load` without editing `tests/`.
+- **What I changed (Frontend):** Added a mobile-first page (`index.html`, `styles.css`, `app.js`) that fetches `./data/jobs.json`, applies the same cleaning/dedupe rules, sorts newest-first, and filters live by city and search query.
+- **What I threw away / limits:** Skipped the Backend HTTP track (completed Frontend track only) and skipped frameworks/bundlers in favor of plain static HTML/CSS/JS; `View Job` links point to the fictional `jobs.example.com` URLs in `data/jobs.json`.
